@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ринат Ибрагимов · Такси Тамаша</title>
+<meta name="description" content="Поющий таксист из Казани. Татарские и русские песни прямо в дороге.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23062B14'/><path d='M16 6c0 0-5 6-5 10s2.5 7 5 7 5-3 5-7-5-10-5-10z' fill='none' stroke='%23C8A02A' stroke-width='1.5'/><circle cx='16' cy='19' r='2' fill='%23C8182C'/></svg>">
+<meta property="og:title" content="Ринат Ибрагимов · Такси Тамаша">
+<meta property="og:description" content="Поющий таксист из Казани.">
+<meta property="og:image" content=""><meta property="og:url" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  ══════════════════════════════════════════════════════════════════
+  V14 · ТАТАРСКОЕ НАРОДНОЕ ИСКУССТВО / TATAR FOLK ART
+  ══════════════════════════════════════════════════════════════════
+
+  ИССЛЕДОВАНИЕ ТАТАРСКОЙ ЭСТЕТИКИ:
+
+  1. ЦВЕТА:
+     Традиционная татарская цветовая гамма (вышивка, ичиги, калфак):
+     — Тёмно-зелёный (#052A14) — фон бархата, на котором вышивают
+     — Золотой (#C8A02A) — основной орнаментальный цвет, металлизированная нить
+     — Красный (#C8182C) — флаг Татарстана, акцент в вышивке
+     — Кремовый (#F0E0B0) — цвет натурального шёлка
+     — Охровый (#B07020) — тени в орнаменте
+
+  2. ОРНАМЕНТАЛЬНЫЕ МОТИВЫ:
+     — Тюльпан (тюлпан/лалэ) — главный символ, цветок рая в исламской культуре.
+       Стилизован ромбически: луковица снизу, лепестки-треугольники сверху.
+     — Листья (яфрак) — изогнутые, симметричные, «S»-образные побеги
+     — Гвоздика (кəрнəфел) — круглый цветок с зубчатым краем
+     — Бегущая волна — горизонтальный бордюр из чередующихся арок
+     — Ромбы с точкой в центре — геометрический «глаз» оберег
+     — Трилистник (нарцисс) — трёхдольный цветок
+     — «Шам» / Шамаиль — рамки-обереги вокруг текста в татарских домах
+
+  3. ТЕХНИКА CSS:
+     — SVG data-URI тюльпанный паттерн как background-image
+     — Имитация «бегущей волны» через repeating-linear-gradient
+     — Декоративные псевдоэлементы-ромбы на углах карточек
+     — «Двойная рамка» (внешняя граница + внутренняя пунктир) — шамаиль-стиль
+     — CSS-нарисованные угловые тюльпаны через border-image-like clip-path
+     — Триколор-полоса (зелёный/белый/красный) как хедер и футер бордюр
+     — Анимированный эквалайзер в цветах флага
+     — Шрифт Unbounded для заголовков, Manrope для тела
+
+  4. ИКОНОГРАФИЯ:
+     — Звезда и полумесяц (полул) — символ ислама, важный для татарской культуры
+       (на башнях мечетей Казани — Кул-Шариф, Марджани)
+     — ❋ Розетка (вихревая звезда) — солярный знак, встречается на надгробиях
+     — Чередование ◆ и ✿ в разделителях
+
+  КЛЮЧЕВЫЕ ВИЗУАЛЬНЫЕ РЕШЕНИЯ:
+  — Тёмно-изумрудный бархат как фон (#052A14)
+  — SVG тюльпан-паттерн с opacity 0.12 поверх фона
+  — «Бегущий зубец» (Running dog) — орнаментальный бордюр между секциями
+  — Золотые рамки карточек с угловыми ромбами
+  — Красные акценты строго дозированы (как в реальных вышивках)
+  — Полосы Татарстанского флага: зелёный | белый | красный
+    (флаг: верхняя половина зелёная, нижняя красная, белая полоска)
+*/
+
+/* ── CSS CUSTOM PROPERTIES ── */
+:root{
+  /* Татарская цветовая палитра */
+  --bg:#052A14;            /* Тёмный изумрудный бархат */
+  --bg-mid:#082E17;        /* Чуть светлее для секций */
+  --bg-card:#0A3519;       /* Карточки */
+  --bg-card2:#0C3A1C;      /* Альт карточки */
+  --gold:#C8A02A;          /* Татарское золото — металлизированная нить */
+  --gold-light:#E0B840;    /* Светлое золото для текста */
+  --gold-pale:#D4AA40;     /* Средне */
+  --gold-dim:rgba(200,160,42,.1);
+  --gold-border:rgba(200,160,42,.28);
+  --gold-glow:0 0 12px rgba(200,160,42,.18);
+  --red:#C8182C;           /* Татарстан красный */
+  --red-dim:rgba(200,24,44,.1);
+  --tatargreen:#1A6B3A;    /* Флаг Татарстана зелёный */
+  --cream:#F0E0B0;         /* Натуральный шёлк */
+  --cream-dim:rgba(240,224,176,.75);
+  --cream-faint:rgba(240,224,176,.45);
+  --muted:#5A8A60;         /* Зелёный серый */
+  --muted-warm:#8A7040;    /* Тёплый серо-коричневый */
+  --wa:#25D366;--tg:#29A9EA;
+  --border:1px solid rgba(200,160,42,.22);
+  --border-strong:1.5px solid rgba(200,160,42,.35);
+  --radius:18px;--radius-sm:12px;
+  --container:720px;--header-h:66px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background-color:var(--bg);
+  /* Татарский тюльпанный паттерн — SVG повтор */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='120' viewBox='0 0 100 120'%3E%3Cdefs%3E%3Cstyle%3E.g%7Bstroke:%23C8A02A%3Bfill:none%3Bstroke-width:1%3Bopacity:0.13%7D .r%7Bstroke:%23C8182C%3Bfill:none%3Bstroke-width:0.8%3Bopacity:0.1%7D%3C/style%3E%3C/defs%3E%3C!-- Тюльпан: стебель --%3E%3Cline x1='50' y1='72' x2='50' y2='88' class='g'/%3E%3C!-- Листья --%3E%3Cellipse cx='38' cy='76' rx='11' ry='4' class='g' transform='rotate(-30 38 76)'/%3E%3Cellipse cx='62' cy='76' rx='11' ry='4' class='g' transform='rotate(30 62 76)'/%3E%3C!-- Луковица тюльпана --%3E%3Cellipse cx='50' cy='65' rx='7' ry='5' class='g'/%3E%3C!-- Тело тюльпана --%3E%3Cellipse cx='50' cy='53' rx='7' ry='12' class='r'/%3E%3C!-- Боковые лепестки --%3E%3Cellipse cx='41' cy='52' rx='5' ry='9' class='r' transform='rotate(-18 41 52)'/%3E%3Cellipse cx='59' cy='52' rx='5' ry='9' class='r' transform='rotate(18 59 52)'/%3E%3C!-- Центральный лепесток -тычинки --%3E%3Cellipse cx='50' cy='46' rx='3' ry='6' class='g'/%3E%3C!-- Кончики лепестков --%3E%3Ccircle cx='50' cy='40' r='2' class='r'/%3E%3Ccircle cx='41' cy='42' r='1.5' class='r'/%3E%3Ccircle cx='59' cy='42' r='1.5' class='r'/%3E%3C!-- Угловые ромбы-обереги --%3E%3Crect x='48' y='0' width='4' height='4' class='g' transform='rotate(45 50 2)'/%3E%3Crect x='48' y='116' width='4' height='4' class='g' transform='rotate(45 50 118)'/%3E%3Crect x='0' y='58' width='4' height='4' class='g' transform='rotate(45 2 60)'/%3E%3Crect x='96' y='58' width='4' height='4' class='g' transform='rotate(45 98 60)'/%3E%3C!-- Мелкие точки - заполнение --%3E%3Ccircle cx='25' cy='30' r='1.5' fill='%23C8A02A' opacity='0.1'/%3E%3Ccircle cx='75' cy='30' r='1.5' fill='%23C8A02A' opacity='0.1'/%3E%3Ccircle cx='25' cy='90' r='1.5' fill='%23C8A02A' opacity='0.1'/%3E%3Ccircle cx='75' cy='90' r='1.5' fill='%23C8A02A' opacity='0.1'/%3E%3C!-- Розетки в углах --%3E%3Ccircle cx='25' cy='60' r='5' class='g'/%3E%3Cline x1='25' y1='54' x2='25' y2='66' class='g'/%3E%3Cline x1='19' y1='60' x2='31' y2='60' class='g'/%3E%3Cline x1='21' y1='56' x2='29' y2='64' class='g'/%3E%3Cline x1='29' y1='56' x2='21' y2='64' class='g'/%3E%3Ccircle cx='75' cy='60' r='5' class='g'/%3E%3Cline x1='75' y1='54' x2='75' y2='66' class='g'/%3E%3Cline x1='69' y1='60' x2='81' y2='60' class='g'/%3E%3Cline x1='71' y1='56' x2='79' y2='64' class='g'/%3E%3Cline x1='79' y1='56' x2='71' y2='64' class='g'/%3E%3C/svg%3E");
+  background-size:100px 120px;
+  color:var(--cream);font-family:'Manrope',system-ui,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-radius:4px}
+.container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+/* ══ ТАТАРСКИЙ БОРДЮР (Bounding band, имитация вышивки) ══ */
+/*
+  Татарский «бегущий зубец»: полоса с ромбической геометрией.
+  Зелёный · Белый · Красный — цвета флага Татарстана в трёх полосах.
+*/
+.tatar-flag-band{
+  height:16px;
+  background:linear-gradient(to bottom,
+    #1A6B3A 0%,  #1A6B3A 33%,
+    #F5F0E0 33%, #F5F0E0 66%,
+    #C8182C 66%, #C8182C 100%
+  );
+  opacity:.85;
+  position:relative;overflow:hidden
+}
+/* Поверх полос — «бегущий зубец» из CSS градиентов */
+.tatar-flag-band::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 8px,
+    rgba(200,160,42,.25) 8px, rgba(200,160,42,.25) 10px
+  )
+}
+
+/* ══ Разделитель между секциями (имитация бортового шва) ══ */
+.tatar-divider{
+  text-align:center;
+  padding:20px 0;
+  color:var(--gold-pale);
+  font-size:18px;
+  letter-spacing:.4em;
+  user-select:none;
+  position:relative
+}
+.tatar-divider::before,.tatar-divider::after{
+  content:"";
+  position:absolute;
+  top:50%;left:0;right:0;height:1px;
+  background:linear-gradient(to right,
+    transparent 0%,
+    rgba(200,160,42,.15) 20%,
+    rgba(200,160,42,.35) 50%,
+    rgba(200,160,42,.15) 80%,
+    transparent 100%
+  );
+  transform:translateY(-50%)
+}
+/* Малый разделитель — без линий */
+.tatar-divider-sm{
+  text-align:center;padding:12px 0;
+  color:var(--gold-pale);font-size:14px;
+  letter-spacing:.3em;opacity:.5;user-select:none
+}
+
+/* ══ ШАМАИЛЬ-РАМКА ══ */
+/* Двойная рамка с угловыми ромбами, как у татарских шамаилей (рамочные обереги) */
+.shamail{
+  position:relative;
+  background:var(--bg-card);
+  border:var(--border-strong);
+  border-radius:var(--radius);
+  padding:36px 30px
+}
+/* Внутренняя пунктирная рамка */
+.shamail::before{
+  content:"";
+  position:absolute;inset:7px;
+  border:1px dashed rgba(200,160,42,.16);
+  border-radius:calc(var(--radius) - 4px);
+  pointer-events:none
+}
+/* Угловой ромб — ВЕРХНИЙ ЛЕВЫЙ */
+.shamail-corners::after{
+  content:"◆";
+  position:absolute;
+  top:-10px;left:50%;
+  transform:translateX(-50%);
+  background:var(--bg-card);
+  padding:0 12px;
+  color:var(--gold);font-size:12px;
+  line-height:1
+}
+
+/* ── ХЕДЕР ── */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  height:var(--header-h);
+  background:rgba(5,42,20,.96);
+  backdrop-filter:blur(14px);
+  border-bottom:var(--border-strong);
+  display:flex;align-items:center
+}
+.site-header .container{
+  width:100%;display:flex;
+  align-items:center;justify-content:space-between
+}
+.header-brand{
+  font-family:'Unbounded',sans-serif;
+  font-size:13px;font-weight:700;
+  color:var(--gold-light);letter-spacing:.06em;
+  display:flex;align-items:center;gap:10px
+}
+/* Полумесяц перед логотипом */
+.header-crescent{font-size:16px;opacity:.7}
+.header-brand span{color:var(--muted);font-weight:400}
+.btn-header-book{
+  font-family:'Manrope',sans-serif;
+  font-size:12px;font-weight:700;
+  padding:8px 20px;border-radius:100px;
+  border:var(--border-strong);
+  color:var(--gold-light);
+  background:var(--gold-dim);
+  cursor:pointer;transition:background .15s;
+  text-decoration:none;display:inline-block
+}
+.btn-header-book:hover{background:rgba(200,160,42,.18)}
+
+/* ── ГЕРОЙ ── */
+.hero{padding:52px 0 44px;text-align:center;position:relative}
+
+/* Фоновый декоративный орнамент за портретом */
+.hero-bg-ornament{
+  position:absolute;top:20px;left:50%;transform:translateX(-50%);
+  width:320px;height:320px;
+  background:radial-gradient(ellipse at center,
+    rgba(200,160,42,.06) 0%,
+    rgba(200,160,42,.03) 45%,
+    transparent 70%
+  );
+  pointer-events:none;z-index:0
+}
+
+.portrait-wrap{
+  position:relative;display:inline-block;
+  margin-bottom:32px;z-index:1
+}
+
+/* Внешнее свечение в цветах флага */
+.portrait-aura{
+  position:absolute;inset:-28px;border-radius:50%;
+  background:conic-gradient(
+    from 0deg,
+    rgba(26,107,58,.2) 0%, rgba(26,107,58,.2) 33%,
+    rgba(245,240,224,.1) 33%, rgba(245,240,224,.1) 66%,
+    rgba(200,24,44,.2) 66%, rgba(200,24,44,.2) 100%
+  );
+  filter:blur(8px);
+  animation:aura-pulse 4s ease-in-out infinite alternate
+}
+@keyframes aura-pulse{from{opacity:.4}to{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.portrait-aura{animation:none;opacity:.55}}
+
+/* Внешняя вращающаяся рамка: чередование золото/красный/золото/зелёный */
+.portrait-ring-outer{
+  position:absolute;inset:-14px;border-radius:50%;
+  border:2px solid transparent;
+  border-top-color:var(--gold);
+  border-right-color:var(--red);
+  border-bottom-color:var(--gold);
+  border-left-color:var(--tatargreen);
+  animation:ring-spin 10s linear infinite
+}
+@keyframes ring-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.portrait-ring-outer{animation:none;border-color:var(--gold)}}
+
+/* Внутренняя статичная рамка — точечная */
+.portrait-ring-inner{
+  position:absolute;inset:-5px;border-radius:50%;
+  border:1px dashed rgba(200,160,42,.3)
+}
+
+/* 4 угловых тюльпанных «цветка» — точки на стрелках компаса */
+.portrait-tulip{
+  position:absolute;color:var(--gold);
+  font-size:11px;opacity:.6;line-height:1
+}
+.portrait-tulip.t{top:-20px;left:50%;transform:translateX(-50%)}
+.portrait-tulip.b{bottom:-20px;left:50%;transform:translateX(-50%)}
+.portrait-tulip.l{left:-22px;top:50%;transform:translateY(-50%)}
+.portrait-tulip.r{right:-22px;top:50%;transform:translateY(-50%)}
+
+/* Сам портрет */
+.portrait-circle{
+  width:148px;height:148px;border-radius:50%;
+  overflow:hidden;
+  background:var(--bg-card);
+  display:flex;align-items:center;justify-content:center;
+  border:3px solid rgba(200,160,42,.35);
+  box-shadow:0 0 0 1px rgba(200,160,42,.12),var(--gold-glow);
+  position:relative;z-index:2
+}
+.portrait-circle img{width:100%;height:100%;object-fit:cover}
+.portrait-initials{
+  font-family:'Unbounded',sans-serif;
+  font-size:38px;font-weight:700;color:var(--gold)
+}
+
+/* Текстовая часть героя */
+.hero-eyebrow{
+  font-size:11px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-light);opacity:.7;
+  margin-bottom:12px;z-index:1;position:relative
+}
+.hero h1{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(26px,7.5vw,48px);
+  font-weight:900;line-height:1.07;
+  color:var(--cream);
+  margin-bottom:4px;
+  z-index:1;position:relative;
+  text-shadow:0 2px 20px rgba(200,160,42,.12)
+}
+
+/* Декоративная горизонтальная полоса под именем (имитация вышивальной строчки) */
+.hero-ornament-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;margin:12px auto 20px;max-width:420px;
+  z-index:1;position:relative
+}
+.hero-orn-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(200,160,42,.4))}
+.hero-orn-line-r{flex:1;height:1px;background:linear-gradient(to left,transparent,rgba(200,160,42,.4))}
+.hero-orn-text{
+  font-family:'Unbounded',sans-serif;font-size:10px;
+  color:var(--gold-pale);letter-spacing:.14em;
+  white-space:nowrap
+}
+
+.hero-lead{
+  font-size:17px;line-height:1.65;
+  color:var(--cream-dim);
+  max-width:440px;margin:0 auto 28px;
+  z-index:1;position:relative
+}
+
+/* Эквалайзер в цветах Татарстана */
+.equalizer{
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:4px;height:40px;margin:0 auto 28px;
+  z-index:1;position:relative
+}
+.eq-bar{
+  width:4px;border-radius:2px;
+  animation:eq-bounce var(--dur,.8s) ease-in-out infinite alternate
+}
+@keyframes eq-bounce{from{height:4px}to{height:var(--max-h,30px)}}
+@media(prefers-reduced-motion:reduce){.eq-bar{animation:none;height:20px}}
+
+.hero-cta{
+  display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:center;margin-bottom:28px;
+  z-index:1;position:relative
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Manrope',sans-serif;
+  font-size:15px;font-weight:700;
+  padding:13px 26px;border-radius:100px;
+  border:none;cursor:pointer;
+  transition:filter .2s,transform .15s;
+  text-decoration:none
+}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 4px 18px rgba(37,211,102,.22)}
+.btn-tg{background:var(--tg);color:#fff;box-shadow:0 4px 18px rgba(41,169,234,.22)}
+.btn svg{flex-shrink:0}
+
+/* Чипы-статистика */
+.chips{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;z-index:1;position:relative
+}
+.chip{
+  font-size:12px;font-weight:600;
+  color:var(--muted-warm);
+  background:var(--bg-card);
+  border:var(--border);border-radius:100px;
+  padding:5px 14px
+}
+.chip strong{color:var(--gold-light)}
+
+/* ── О СЕБЕ ── */
+.section-about{padding:44px 0}
+.section-label{
+  font-size:11px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;opacity:.65;
+  display:flex;align-items:center;gap:10px
+}
+.section-label::before,.section-label::after{
+  content:"";flex:0 0 20px;height:1px;
+  background:rgba(200,160,42,.3)
+}
+.about-text{
+  font-size:16px;line-height:1.9;
+  color:var(--cream-dim);max-width:600px
+}
+.about-text p+p{margin-top:14px}
+/* Татарская «инициальная буква» — декоративная */
+.about-text p:first-child::first-letter{
+  float:left;
+  font-family:'Unbounded',sans-serif;
+  font-size:52px;font-weight:900;
+  color:var(--gold);
+  line-height:.75;margin:6px 12px 0 0;
+  text-shadow:0 0 20px rgba(200,160,42,.3)
+}
+
+/* ── ВИДЕО ── */
+.section-videos{padding:0 0 56px}
+.videos-lead{font-size:14px;color:var(--muted-warm);margin-bottom:22px;opacity:.8}
+.section-title{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(19px,5vw,26px);font-weight:700;
+  color:var(--cream);margin-bottom:24px;line-height:1.2
+}
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);gap:14px
+}
+@media(max-width:480px){
+  .video-grid{
+    grid-template-columns:repeat(3,148px);
+    overflow-x:auto;margin:0 -20px;padding:0 20px 8px
+  }
+}
+.video-card{
+  position:relative;aspect-ratio:9/16;
+  border-radius:var(--radius-sm);overflow:hidden;
+  background:var(--bg-card);
+  border:var(--border);
+  transition:transform .2s,border-color .2s,box-shadow .2s
+}
+.video-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(200,160,42,.4);
+  box-shadow:var(--gold-glow)
+}
+.video-inner,.video-card a{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:16px 10px;text-decoration:none
+}
+/* Декоративная полоса по бокам карточки — зелёный/белый/красный */
+.video-card::before{
+  content:"";position:absolute;
+  left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(to bottom,
+    var(--tatargreen) 0%,var(--tatargreen) 33%,
+    #F5F0E0 33%,#F5F0E0 66%,
+    var(--red) 66%,var(--red) 100%
+  );opacity:.7
+}
+.video-icon{
+  width:50px;height:50px;
+  background:var(--gold-dim);
+  border:1px solid var(--gold-border);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);margin-bottom:14px
+}
+.video-caption{font-size:11px;line-height:1.45;color:var(--muted-warm);text-align:center;opacity:.9}
+.video-badge{
+  position:absolute;bottom:10px;left:50%;
+  transform:translateX(-50%);white-space:nowrap;
+  font-size:10px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--bg);background:var(--gold);
+  border-radius:2px;padding:3px 10px
+}
+
+/* ── УСЛУГИ ── */
+.section-services{padding:0 0 56px}
+.services-grid{
+  display:grid;grid-template-columns:1fr;gap:20px
+}
+@media(min-width:680px){.services-grid{grid-template-columns:1fr 1fr}}
+.service-card{
+  background:var(--bg-card);
+  border:var(--border-strong);
+  border-radius:var(--radius);
+  padding:28px 24px 28px;
+  display:flex;flex-direction:column;gap:18px;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  position:relative;overflow:hidden
+}
+/* Татарский тройной полосовой бордюр сверху */
+.service-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(to right,
+    var(--tatargreen) 0%,var(--tatargreen) 33%,
+    #D8C890 33%,#D8C890 66%,
+    var(--red) 66%,var(--red) 100%
+  )
+}
+/* Угловой орнамент — правый верхний */
+.service-card::after{
+  content:"✿";
+  position:absolute;top:10px;right:14px;
+  color:var(--gold);font-size:16px;opacity:.2
+}
+.service-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(200,160,42,.4);
+  box-shadow:var(--gold-glow),0 8px 32px rgba(0,0,0,.25)
+}
+.card-icon{
+  width:52px;height:52px;
+  background:var(--gold-dim);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--gold-border)
+}
+.card-icon svg{color:var(--gold)}
+.card-tag{
+  font-size:10px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--red);margin-bottom:4px;opacity:.9
+}
+.card-title{
+  font-family:'Unbounded',sans-serif;
+  font-size:17px;font-weight:700;
+  color:var(--cream);line-height:1.3
+}
+.card-rows{display:flex;flex-direction:column;gap:12px}
+.card-row-label{
+  font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:3px
+}
+.card-row-value{font-size:14px;color:var(--cream-faint);line-height:1.55;opacity:.9}
+.price-big{
+  font-family:'Unbounded',sans-serif;
+  font-size:22px;font-weight:700;color:var(--gold-light)
+}
+.price-sub{font-size:12px;color:var(--muted-warm);margin-top:3px}
+
+/* ── CTA ── */
+.section-cta{padding:0 0 56px}
+.cta-block{
+  background:var(--bg-card2);
+  border:var(--border-strong);
+  border-radius:var(--radius);
+  padding:48px 32px;text-align:center;
+  position:relative;overflow:hidden
+}
+/* Внутренняя двойная шамаильная рамка */
+.cta-block::before{
+  content:"";position:absolute;inset:8px;
+  border:1px dashed rgba(200,160,42,.14);
+  border-radius:calc(var(--radius) - 5px);
+  pointer-events:none
+}
+.cta-block::after{
+  content:"";position:absolute;inset:14px;
+  border:1px dotted rgba(200,160,42,.07);
+  border-radius:calc(var(--radius) - 10px);
+  pointer-events:none
+}
+/* Полосовой бордюр сверху */
+.cta-top-band{
+  position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(to right,
+    var(--tatargreen) 0%,var(--tatargreen) 33%,
+    #D8C890 33%,#D8C890 66%,
+    var(--red) 66%,var(--red) 100%
+  )
+}
+/* Угловые тюльпаны CTA */
+.cta-corner{
+  position:absolute;color:var(--gold);font-size:18px;opacity:.2
+}
+.cta-corner.tl{top:20px;left:20px}
+.cta-corner.tr{top:20px;right:20px}
+.cta-corner.bl{bottom:20px;left:20px}
+.cta-corner.br{bottom:20px;right:20px}
+.cta-title{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(18px,5vw,26px);font-weight:700;
+  color:var(--cream);margin-bottom:10px;
+  line-height:1.3;position:relative;z-index:1
+}
+.cta-sub{
+  font-size:14px;color:var(--muted-warm);
+  margin-bottom:28px;max-width:420px;
+  margin-left:auto;margin-right:auto;
+  position:relative;z-index:1;opacity:.85
+}
+.cta-buttons{
+  display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:center;position:relative;z-index:1
+}
+
+/* ── СОЦСЕТИ ── */
+.section-social{padding:0 0 56px}
+.social-grid{display:flex;flex-wrap:wrap;gap:12px}
+.social-link{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--bg-card);
+  border:var(--border);border-radius:var(--radius-sm);
+  padding:12px 18px;
+  font-size:14px;font-weight:600;
+  color:var(--cream-dim);
+  transition:border-color .15s,color .15s,box-shadow .15s
+}
+.social-link:hover{
+  border-color:var(--gold-border);color:var(--gold-light);
+  box-shadow:var(--gold-glow)
+}
+.social-link svg{flex-shrink:0;color:var(--gold)}
+
+/* ── ФУТЕР ── */
+.site-footer{padding:32px 0 100px;border-top:var(--border-strong)}
+.footer-inner{
+  display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:12px
+}
+.footer-brand{
+  font-family:'Unbounded',sans-serif;
+  font-size:13px;font-weight:700;color:var(--gold-light);
+  display:flex;align-items:center;gap:8px
+}
+.footer-crescent{font-size:15px;opacity:.6}
+.footer-meta{font-size:12px;color:var(--muted)}
+.footer-eq{display:flex;align-items:flex-end;gap:3px;height:14px}
+.footer-eq span{
+  display:block;width:3px;border-radius:2px;
+  animation:eq-bounce var(--dur,.8s) ease-in-out infinite alternate
+}
+@media(prefers-reduced-motion:reduce){.footer-eq span{animation:none}}
+.footer-promo{
+  margin-top:16px;font-size:12px;
+  color:var(--muted-warm);opacity:.6
+}
+.footer-promo a{color:var(--gold-light);text-decoration:none}
+.footer-promo a:hover{text-decoration:underline}
+
+/* ── МОБИЛЬНАЯ ПЛАВАЮЩАЯ ПАНЕЛЬ ── */
+.float-bar{
+  display:none;position:fixed;
+  bottom:0;left:0;right:0;z-index:200;
+  padding:12px 16px env(safe-area-inset-bottom,0);
+  background:rgba(5,42,20,.98);
+  backdrop-filter:blur(12px);
+  border-top:var(--border-strong);
+  gap:10px
+}
+@media(max-width:679px){.float-bar{display:flex}}
+.float-bar .btn{flex:1;justify-content:center;font-size:14px;padding:12px 16px}
+@media(min-width:680px){.site-footer{padding-bottom:40px}}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- Верхний бордюр: флаг Татарстана (зелёный/белый/красный) + татарский зубец -->
+<div class="tatar-flag-band" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-brand">
+      <span class="header-crescent" aria-hidden="true">☽</span>
+      Такси <span>·</span> Тамаша
+    </div>
+    <a href="#book" class="btn-header-book" id="btn-hdr">Забронировать</a>
+  </div>
+</header>
+
+<!-- ══ ГЕРОЙ ══ -->
+<section class="hero">
+  <div class="hero-bg-ornament" aria-hidden="true"></div>
+  <div class="container">
+    <div class="portrait-wrap">
+      <div class="portrait-aura" aria-hidden="true"></div>
+      <div class="portrait-ring-outer" aria-hidden="true"></div>
+      <div class="portrait-ring-inner" aria-hidden="true"></div>
+      <span class="portrait-tulip t" aria-hidden="true">✿</span>
+      <span class="portrait-tulip b" aria-hidden="true">✿</span>
+      <span class="portrait-tulip l" aria-hidden="true">◆</span>
+      <span class="portrait-tulip r" aria-hidden="true">◆</span>
+      <div class="portrait-circle" id="portrait-circle">
+        <span class="portrait-initials">РИ</span>
+      </div>
+    </div>
+
+    <p class="hero-eyebrow">♩ Казань · Татарстан · Живой вокал ♩</p>
+    <h1>Ринат Ибрагимов</h1>
+    <div class="hero-ornament-row" aria-hidden="true">
+      <div class="hero-orn-line"></div>
+      <span class="hero-orn-text">✿ поющий таксист · такси тамаша ✿</span>
+      <div class="hero-orn-line-r"></div>
+    </div>
+    <p class="hero-lead">Тот самый таксист с бархатным голосом — татарские и русские песни, которые согревают душу прямо в дороге</p>
+
+    <div class="equalizer" aria-hidden="true" id="hero-eq"></div>
+
+    <div class="hero-cta">
+      <a class="btn btn-wa" id="wa-hero" href="#" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a class="btn btn-tg" id="tg-hero" href="#" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </a>
+    </div>
+
+    <div class="chips">
+      <span class="chip"><strong>21,9 тыс.</strong> подписчиков</span>
+      <span class="chip">до <strong>25 тыс.</strong> лайков</span>
+      <span class="chip">татарские и русские песни</span>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="tatar-divider" aria-hidden="true">◆ ✿ ◆</div></div>
+
+<!-- ══ О СЕБЕ ══ -->
+<section class="section-about reveal"><div class="container">
+  <div class="shamail shamail-corners">
+    <div class="section-label">Несколько слов о себе</div>
+    <div class="about-text">
+      <p>Меня зовут Ринат. Я таксист из Казани — и я пою прямо за рулём. Татарские и русские песни, которые согревают душу с первых секунд.</p>
+      <p>Пассажиры садятся в обычное такси и вдруг оказываются на настоящем концерте. Дедушки просят продолжать, гости из других городов говорят «до мурашек».</p>
+      <p>Помимо поездок, приезжаю петь на праздники: юбилеи, свадьбы, корпоративы. Просто я, живой голос и ваши гости.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="container"><div class="tatar-divider" aria-hidden="true">◆ ✿ ◆</div></div>
+
+<!-- ══ ВИДЕО ══ -->
+<section class="section-videos reveal"><div class="container">
+  <p class="section-label" style="margin-bottom:14px">Смотрите сами</p>
+  <h2 class="section-title">Видео из машины и со сцены</h2>
+  <p class="videos-lead">Ролики набирают до 25 тысяч лайков — потому что это настоящее.</p>
+  <div class="video-grid" id="video-grid"></div>
+</div></section>
+
+<div class="container"><div class="tatar-divider" aria-hidden="true">◆ ✿ ◆</div></div>
+
+<!-- ══ УСЛУГИ ══ -->
+<section class="section-services reveal" id="services"><div class="container">
+  <h2 class="section-title">Два формата</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div>
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div style="margin-top:16px">
+          <div class="card-tag">Формат I</div>
+          <div class="card-title">Музыкальное такси</div>
+        </div>
+      </div>
+      <div class="card-rows">
+        <div><div class="card-row-label">Что это</div><div class="card-row-value">Поездка с живым пением. Болгар, Раифа, аэропорт.</div></div>
+        <div><div class="card-row-label">Условия</div><div class="card-row-value">Заказ за день. Маршрут по договорённости.</div></div>
+        <div><div class="card-row-label">Стоимость</div>
+          <div><div class="price-big">от 1 500 ₽/час</div><div class="price-sub">Мин. 2 часа · Межгород — индивидуально</div></div></div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div>
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+        </div>
+        <div style="margin-top:16px">
+          <div class="card-tag">Формат II</div>
+          <div class="card-title">Выступления на праздниках</div>
+        </div>
+      </div>
+      <div class="card-rows">
+        <div><div class="card-row-label">Что это</div><div class="card-row-value">Живое исполнение. Юбилеи, свадьбы, корпоративы.</div></div>
+        <div><div class="card-row-label">Формат</div><div class="card-row-value">3–5 песен за выход или по договорённости.</div></div>
+        <div><div class="card-row-label">Стоимость</div>
+          <div><div class="price-big">от 10 000 ₽</div><div class="price-sub">Казань и РТ · Другие регионы — обсуждается</div></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ══ CTA ══ -->
+<section class="section-cta reveal" id="book"><div class="container">
+  <div class="cta-block">
+    <div class="cta-top-band" aria-hidden="true"></div>
+    <span class="cta-corner tl" aria-hidden="true">✿</span>
+    <span class="cta-corner tr" aria-hidden="true">✿</span>
+    <span class="cta-corner bl" aria-hidden="true">◆</span>
+    <span class="cta-corner br" aria-hidden="true">◆</span>
+    <h2 class="cta-title">Напишите — отвечу лично</h2>
+    <p class="cta-sub">Уточню дату, детали и стоимость прямо в мессенджере.</p>
+    <div class="cta-buttons">
+      <a class="btn btn-wa" id="wa-cta" href="#" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a class="btn btn-tg" id="tg-cta" href="#" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </a>
+    </div>
+  </div>
+</div></section>
+
+<!-- ══ СОЦСЕТИ ══ -->
+<section class="section-social reveal"><div class="container">
+  <div class="social-grid" id="social-grid"></div>
+</div></section>
+
+<footer class="site-footer"><div class="container">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-crescent" aria-hidden="true">☽</span>
+      Такси Тамаша
+    </div>
+    <div class="footer-eq" aria-hidden="true" id="footer-eq"></div>
+    <div class="footer-meta">Казань · <span id="footer-year"></span></div>
+  </div>
+  <p class="footer-promo">Хотите такой же сайт? Пишите — <a href="https://t.me/fakhrutdinov" target="_blank" rel="noopener">@fakhrutdinov</a></p>
+</div></footer>
+
+<!-- Нижний бордюр: флаг Татарстана в зеркальном порядке (красный/белый/зелёный) -->
+<div class="tatar-flag-band" aria-hidden="true"
+  style="background:linear-gradient(to bottom,#C8182C 0%,#C8182C 33%,#F5F0E0 33%,#F5F0E0 66%,#1A6B3A 66%,#1A6B3A 100%)"></div>
+
+<!-- Мобильная плавающая панель -->
+<div class="float-bar" role="complementary">
+  <a class="btn btn-wa" id="wa-float" href="#" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+  <a class="btn btn-tg" id="tg-float" href="#" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.258-1.91z"/></svg>
+    Telegram
+  </a>
+</div>
+
+<script>
+/* ══ CONFIG ══ */
+const CONFIG={
+  whatsapp:"79000000000",
+  telegram:"rinat_ibragimow",
+  instagram:"rinat_ibragimow_official",
+  threads:"rinat_ibragimow_official",
+  vk:"",youtube:"",tiktok:"",
+  photo:"photo.jpg",
+  greeting:"Здравствуйте, Ринат! Пишу с сайта — хочу забронировать.",
+  videos:[
+    {url:"",caption:"POV: думала, что села в обычное такси… пока водитель не запел 😳"},
+    {url:"",caption:"Дедушка сел совсем без настроения — но я знал, как это исправить ❤️"},
+    {url:"",caption:"Гости из Москвы первый раз в Казани — встретил татарской песней"}
+  ]
+};
+
+/* ── Ссылки ── */
+var waUrl="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(CONFIG.greeting);
+var tgUrl="https://t.me/"+CONFIG.telegram;
+["wa-hero","wa-cta","wa-float"].forEach(function(id){var el=document.getElementById(id);if(el)el.href=waUrl;});
+["tg-hero","tg-cta","tg-float"].forEach(function(id){var el=document.getElementById(id);if(el)el.href=tgUrl;});
+document.getElementById("btn-hdr").addEventListener("click",function(e){e.preventDefault();document.getElementById("book").scrollIntoView({behavior:"smooth"});});
+
+/* ── Фото ── */
+if(CONFIG.photo){
+  var c=document.getElementById("portrait-circle");
+  var im=document.createElement("img");
+  im.src=CONFIG.photo;im.alt="Ринат Ибрагимов";
+  c.innerHTML="";c.appendChild(im);
+}
+
+/* ── Год ── */
+document.getElementById("footer-year").textContent=new Date().getFullYear();
+
+/* ── Эквалайзер: цвета флага Татарстана (зелёный / золотой / красный) ── */
+var EQ_COLORS=["#1A6B3A","#C8A02A","#C8182C","#E0B840","#1A6B3A","#C8A02A","#C8182C","#E8C44A",
+               "#1A6B3A","#C8A02A","#C8182C","#C8A02A","#E0B840","#1A6B3A","#C8182C",
+               "#C8A02A","#E8C44A","#1A6B3A","#C8182C","#C8A02A","#E0B840","#1A6B3A","#C8182C","#C8A02A"];
+function buildEq(containerId,count){
+  var el=document.getElementById(containerId);if(!el)return;el.innerHTML="";
+  for(var i=0;i<count;i++){
+    var b=document.createElement("div");b.className="eq-bar";
+    var ht=6+Math.random()*26;
+    b.style.setProperty("--max-h",ht+"px");
+    b.style.setProperty("--dur",(0.4+Math.random()*0.7).toFixed(2)+"s");
+    b.style.background=EQ_COLORS[i%EQ_COLORS.length];
+    b.style.opacity=(0.55+Math.random()*0.45).toFixed(2);
+    b.style.animationDelay=(Math.random()*0.5).toFixed(2)+"s";
+    el.appendChild(b);
+  }
+}
+buildEq("hero-eq",24);
+
+/* ── Footer eq ── */
+var feq=document.getElementById("footer-eq");
+for(var j=0;j<5;j++){
+  var sp=document.createElement("span");
+  var fh=3+Math.floor(Math.random()*9);
+  sp.style.setProperty("--max-h",fh+"px");
+  sp.style.setProperty("--dur",(0.55+Math.random()*0.55).toFixed(2)+"s");
+  sp.style.height=fh+"px";
+  sp.style.background=EQ_COLORS[j%3];
+  sp.style.animationDelay=(Math.random()*0.4).toFixed(2)+"s";
+  feq.appendChild(sp);
+}
+
+/* ── Видео ── */
+var PLAY_ICO='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+var MUSIC_ICO='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+var igUrl="https://instagram.com/"+CONFIG.instagram;
+var vg=document.getElementById("video-grid");
+if(vg){
+  CONFIG.videos.forEach(function(v,i){
+    var card=document.createElement("div");card.className="video-card";
+    card.style.transitionDelay=(i*0.1)+"s";
+    var isReal=v.url&&v.url.length>0;
+    var a=document.createElement("a");
+    a.href=isReal?v.url:igUrl;
+    a.target="_blank";a.rel="noopener noreferrer";
+    a.setAttribute("aria-label",isReal?"Смотреть видео":"Перейти в Instagram");
+    a.innerHTML='<div class="video-icon">'+(isReal?PLAY_ICO:MUSIC_ICO)+'</div>'
+      +'<p class="video-caption">'+v.caption+'</p>'
+      +(isReal?'':'<span class="video-badge">Скоро</span>');
+    card.appendChild(a);vg.appendChild(card);
+  });
+}
+
+/* ── Соцсети ── */
+var SOCIAL=[
+  {key:"instagram",label:"Instagram",
+   href:function(v){return"https://instagram.com/"+v;},
+   icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>'},
+  {key:"telegram",label:"Telegram",
+   href:function(v){return"https://t.me/"+v;},
+   icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>'},
+  {key:"threads",label:"Threads",
+   href:function(v){return"https://www.threads.net/@"+v;},
+   icon:'<svg width="20" height="20" viewBox="0 0 192 192" fill="currentColor" aria-hidden="true"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.502 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.195 47.292 9.643 32.788 28.086 19.882 44.479 13.224 67.217 13.01 96.04l-.01.16.01.16c.214 28.823 6.872 51.562 19.778 67.954C47.292 182.558 68.882 192.006 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.113 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>'}
+];
+var grid=document.getElementById("social-grid");
+SOCIAL.forEach(function(s){
+  var val=CONFIG[s.key];if(!val)return;
+  var a=document.createElement("a");
+  a.className="social-link";a.href=s.href(val);
+  a.target="_blank";a.rel="noopener noreferrer";
+  a.setAttribute("aria-label",s.label);
+  a.innerHTML=s.icon+"<span>"+s.label+"</span>";
+  grid.appendChild(a);
+});
+
+/* ── Scroll reveal ── */
+var pref=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var revEls=document.querySelectorAll(".reveal");
+if(pref){revEls.forEach(function(el){el.classList.add("visible");});}
+else{
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}
+    });
+  },{threshold:0.07});
+  revEls.forEach(function(el){io.observe(el);});
+}
+</script>
+</body>
+</html>
