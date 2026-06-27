@@ -449,11 +449,28 @@ img{display:block;max-width:100%}
   border-color:rgba(200,160,42,.4);
   box-shadow:var(--gold-glow)
 }
-.video-inner,.video-card a{
+.video-card video{
   position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;background:#000;
+  display:block;z-index:1
+}
+.video-overlay{
+  position:absolute;inset:0;z-index:2;
   display:flex;flex-direction:column;
   align-items:center;justify-content:center;
-  padding:16px 10px;text-decoration:none
+  padding:16px 10px;
+  border:0;width:100%;cursor:pointer;
+  background:linear-gradient(180deg,
+    rgba(20,14,8,.35) 0%,rgba(20,14,8,.15) 45%,rgba(20,14,8,.6) 100%);
+  transition:background .2s
+}
+.video-overlay:hover{background:linear-gradient(180deg,
+  rgba(20,14,8,.45) 0%,rgba(20,14,8,.2) 45%,rgba(20,14,8,.65) 100%)}
+.video-overlay.hidden{display:none}
+.video-card .video-caption{
+  position:absolute;left:10px;right:10px;bottom:12px;
+  color:var(--cream);text-shadow:0 1px 4px rgba(0,0,0,.7);opacity:1
 }
 /* Декоративная полоса по бокам карточки — зелёный/белый/красный */
 .video-card::before{
@@ -856,23 +873,23 @@ img{display:block;max-width:100%}
 <script>
 /* ══ CONFIG ══ */
 const CONFIG={
-  whatsapp:"79000000000",
-  telegram:"rinat_ibragimow",
+  phone:"79033443109",              // номер для связи (WhatsApp + Telegram по номеру)
+  telegram:"rinat_ibragimow",       // username Telegram как СОЦСЕТЬ (не для связи)
   instagram:"rinat_ibragimow_official",
   threads:"rinat_ibragimow_official",
   vk:"ibragim89",youtube:"",tiktok:"rinat_singer_kazan",
   photo:"photo.jpg",
   greeting:"Здравствуйте, Ринат! Пишу с сайта — хочу забронировать.",
   videos:[
-    {url:"",caption:"POV: думала, что села в обычное такси… пока водитель не запел 😳"},
-    {url:"",caption:"Дедушка сел совсем без настроения — но я знал, как это исправить ❤️"},
-    {url:"",caption:"Гости из Москвы первый раз в Казани — встретил татарской песней"}
+    {url:"DW3zYqUCDQb_0.mp4",caption:"POV: думала, что села в обычное такси… пока водитель не запел 😳"},
+    {url:"DXUGDm0CPGb_0.mp4",caption:"Дедушка сел совсем без настроения — но я знал, как это исправить ❤️"},
+    {url:"DZXbzz1xPcx_0.mp4",caption:"Гости из Москвы первый раз в Казани — встретил татарской песней"}
   ]
 };
 
 /* ── Ссылки ── */
-var waUrl="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(CONFIG.greeting);
-var tgUrl="https://t.me/"+CONFIG.telegram;
+var waUrl="https://wa.me/"+CONFIG.phone+"?text="+encodeURIComponent(CONFIG.greeting);
+var tgUrl="https://t.me/+"+CONFIG.phone;
 ["wa-hero","wa-cta","wa-float"].forEach(function(id){var el=document.getElementById(id);if(el)el.href=waUrl;});
 ["tg-hero","tg-cta","tg-float"].forEach(function(id){var el=document.getElementById(id);if(el)el.href=tgUrl;});
 document.getElementById("btn-hdr").addEventListener("click",function(e){e.preventDefault();document.getElementById("book").scrollIntoView({behavior:"smooth"});});
@@ -922,22 +939,40 @@ for(var j=0;j<5;j++){
 
 /* ── Видео ── */
 var PLAY_ICO='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-var MUSIC_ICO='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
-var igUrl="https://instagram.com/"+CONFIG.instagram;
 var vg=document.getElementById("video-grid");
 if(vg){
+  var allVideos=[];
   CONFIG.videos.forEach(function(v,i){
     var card=document.createElement("div");card.className="video-card";
     card.style.transitionDelay=(i*0.1)+"s";
-    var isReal=v.url&&v.url.length>0;
-    var a=document.createElement("a");
-    a.href=isReal?v.url:igUrl;
-    a.target="_blank";a.rel="noopener noreferrer";
-    a.setAttribute("aria-label",isReal?"Смотреть видео":"Перейти в Instagram");
-    a.innerHTML='<div class="video-icon">'+(isReal?PLAY_ICO:MUSIC_ICO)+'</div>'
-      +'<p class="video-caption">'+v.caption+'</p>'
-      +(isReal?'':'<span class="video-badge">Скоро</span>');
-    card.appendChild(a);vg.appendChild(card);
+
+    var vid=document.createElement("video");
+    vid.src=v.url+"#t=0.1";          // подгружаем первый кадр как превью
+    vid.preload="metadata";
+    vid.playsInline=true;vid.setAttribute("playsinline","");
+    vid.setAttribute("webkit-playsinline","");
+    allVideos.push(vid);
+
+    var ov=document.createElement("button");
+    ov.type="button";ov.className="video-overlay";
+    ov.setAttribute("aria-label","Смотреть видео");
+    ov.innerHTML='<span class="video-icon">'+PLAY_ICO+'</span>'
+      +'<span class="video-caption">'+v.caption+'</span>';
+
+    ov.addEventListener("click",function(){
+      allVideos.forEach(function(o){if(o!==vid){o.pause();}}); // остановить остальные
+      ov.classList.add("hidden");
+      vid.controls=true;
+      vid.play();
+    });
+    // когда ролик закончился — снова показываем превью с кнопкой
+    vid.addEventListener("ended",function(){
+      vid.controls=false;
+      vid.currentTime=0.1;
+      ov.classList.remove("hidden");
+    });
+
+    card.appendChild(vid);card.appendChild(ov);vg.appendChild(card);
   });
 }
 
